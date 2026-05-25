@@ -1,0 +1,21 @@
+ Phân tích cấu hình Logback cho Dev và Production
+
+Môi trường Dev
+
+- Mục tiêu chính là hỗ trợ lập trình viên debug nhanh nên log cần hiển thị trực tiếp trên Console.
+
+- Sử dụng mức DEBUG để thấy đầy đủ thông tin xử lý, luồng chạy và lỗi trong quá trình phát triển.
+
+- Không cần lưu file log lâu dài vì chỉ phục vụ quá trình code và test.
+
+ Môi trường Production
+
+- Mục tiêu chính là lưu vết hoạt động hệ thống để giám sát và truy lỗi thực tế.
+
+- Log phải được ghi ra file để tránh mất dữ liệu khi server restart.
+
+- Chỉ ghi từ mức INFO trở lên để giảm lượng log không cần thiết.
+
+- Cần cơ chế Rolling File để tự động cắt và nén file log khi quá lớn nhằm tránh đầy ổ cứng server.
+
+- Giữ log tối đa 30 ngày để phục vụ việc kiểm tra và audit hệ thống.
